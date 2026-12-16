@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#344f78">
+<title>Felices 6 meses, amor de mi vida.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#344f78;--pale:#91afd2;--light:#dce8f5;--white:#f8f8fb}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#101014}
+body{font-family:Montserrat,Arial,sans-serif;color:var(--white);display:flex;justify-content:center}
+.page{position:relative;width:min(100%,430px);min-height:100svh;background:var(--blue);overflow:hidden;text-align:center;padding:22px 25px 26px;display:flex;flex-direction:column;align-items:center}
+.heart{position:absolute;color:#8eadd1;opacity:.48;font-size:22px;user-select:none}
+.h1{font-family:"Great Vibes",cursive;font-size:clamp(2.35rem,9vw,2.8rem);font-weight:400;line-height:1.28;margin:0 0 4px;color:#fff}
+.polaroid{width:min(78%,300px);padding:10px 10px 34px;background:#f7f7f7;transform:rotate(7deg);margin:12px auto 16px;box-shadow:0 5px 13px #17253b35;position:relative}
+.polaroid img{width:100%;aspect-ratio:0.84;object-fit:cover;display:block}
+.polaroid:after{content:"";position:absolute;bottom:3px;right:9px;width:29px;height:29px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 35S3 24 3 13C3 3 16 1 20 11 24 1 37 3 37 13 37 24 20 35 20 35Z' fill='%2385a9d2'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.9}
+.caption{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.04rem;line-height:1.42;margin:1px 0 12px}
+.sub{font-family:Georgia,serif;font-size:.88rem;line-height:1.5;margin:0 0 14px;color:#f2f4f8}
+.btn{border:0;border-radius:11px;background:#7192bd;color:white;padding:10px 14px;font-size:.93rem;font-weight:500;box-shadow:0 3px 8px #1e355455;cursor:pointer}
+.btn:hover{background:#82a2ca}
+.screen{display:none;width:100%;min-height:calc(100svh - 48px);flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1}
+.screen.active{display:flex;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.inner-title{font:2.5rem "Great Vibes",cursive;margin:0 0 18px}
+.content{font-family:Georgia,serif;font-size:1rem;line-height:1.8;max-width:340px;margin:0 auto 22px}
+.memory-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin:8px 0 22px}
+.memory{background:#f8f8fb;padding:8px 8px 24px;transform:rotate(-2deg);box-shadow:0 5px 14px #17253b40;color:#405779;font:italic .8rem Georgia}
+.memory:nth-child(even){transform:rotate(2deg)}
+.memory img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.placeholder{aspect-ratio:1;background:#dce8f5;color:#607fa8;display:grid;place-items:center;font:1rem Georgia}
+.letter{background:#f8f8fb;color:#344f78;padding:26px 22px;max-width:350px;text-align:left;line-height:1.8;font:1rem/1.8 Georgia;border:1px solid #dce8f5}
+.letter h3{text-align:center;font:2rem "Great Vibes",cursive;margin:0 0 12px}
+.letter p{margin:0 0 12px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.controls .btn{min-width:125px}
+@media(max-width:380px){.page{padding:18px 20px 22px}.polaroid{width:78%;margin-top:8px}.h1{font-size:2.35rem}.caption{font-size:.98rem}}
+</style>
+</head>
+<body>
+<div class="page">
+ <span class="heart" style="top:20%;left:4%;transform:rotate(-18deg)">♥</span>
+ <span class="heart" style="top:38%;right:4%;font-size:25px">♥</span>
+ <span class="heart" style="bottom:20%;left:4%;font-size:15px">♥</span>
+ <span class="heart" style="bottom:17%;right:8%;font-size:15px">♥</span>
+ <section class="screen active" id="home">
+  <h1 class="h1">Felices 6 meses,<br>amor de mi vida.</h1>
+  <div class="polaroid"><img src="fotos/portada.jpg" alt="Foto de nosotros"></div>
+  <p class="caption">Mi lugar favorito siempre va a ser donde<br> estés <u>vos</u>.</p>
+  <p class="sub">te hice algo lindo espero que te guste jejeje ♥</p>
+  <button class="btn" onclick="show('memories')">Un regalito para mi princesa ♡</button>
+ </section>
+
+ <section class="screen" id="memories">
+  <h2 class="inner-title">Nuestros recuerdos</h2>
+  <p class="content">Algunos momentitos que quiero guardar siempre con vos. ♡</p>
+  <div class="memory-grid">
+   <div class="memory"><div class="placeholder">Foto 1</div>Un momento nuestro</div>
+   <div class="memory"><div class="placeholder">Foto 2</div>De mis favoritos</div>
+   <div class="memory"><div class="placeholder">Foto 3</div>Una sonrisa más</div>
+   <div class="memory"><div class="placeholder">Foto 4</div>Y muchos más</div>
+  </div>
+  <div class="controls"><button class="btn" onclick="show('home')">Volver</button><button class="btn" onclick="show('letter')">Seguir ♡</button></div>
+ </section>
+
+ <section class="screen" id="letter">
+  <h2 class="inner-title">Unas palabras para vos</h2>
+  <div class="letter">
+   <h3>Mi princesa</h3>
+   <p>Felices seis meses, amor. ♡</p>
+   <p>Quería hacerte este rinconcito para guardar un poquito de nuestra historia y recordarte lo importante que sos para mí.</p>
+   <p>Gracias por cada risa, cada abrazo y cada momento que compartimos. Me encanta todo lo lindo que vamos construyendo juntos.</p>
+   <p>Ojalá nos queden muchísimos recuerdos más por crear.</p>
+   <p style="text-align:right">Te amo. ♥</p>
+  </div>
+  <div class="controls"><button class="btn" onclick="show('memories')">Volver</button><button class="btn" onclick="show('music')">Nuestra música ♡</button></div>
+ </section>
+
+ <section class="screen" id="music">
+  <h2 class="inner-title">Nuestra música</h2>
+  <div style="font-size:4.4rem;margin:14px 0">♫</div>
+  <p class="content">Canciones que me hacen acordar a vos y a nosotros. ♡</p>
+  <a class="btn" id="playlist" href="#" target="_blank" rel="noopener" style="text-decoration:none">Escuchar nuestra playlist ♡</a>
+  <div class="controls"><button class="btn" onclick="show('letter')">Volver</button><button class="btn" onclick="show('end')">Un último mensajito</button></div>
+ </section>
+
+ <section class="screen" id="end">
+  <h2 class="inner-title" style="font-size:3.2rem">Por muchos momentos más</h2>
+  <p class="content">Gracias por estos seis meses, amor de mi vida.<br>Te amo, mi princesa. ♥</p>
+  <button class="btn" onclick="show('home')">Volver al principio ♡</button>
+ </section>
+</div>
+<script>
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+</script>
+</body>
+</html>
