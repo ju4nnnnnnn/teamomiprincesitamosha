@@ -26,19 +26,25 @@ body{font-family:Montserrat,Arial,sans-serif;color:var(--white);display:flex;jus
 .screen{display:none;width:100%;min-height:calc(100svh - 48px);flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1}
 .screen.active{display:flex;animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.inner-title{font:2.5rem "Great Vibes",cursive;margin:0 0 18px}
-.content{font-family:Georgia,serif;font-size:1rem;line-height:1.8;max-width:340px;margin:0 auto 22px}
-.memory-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin:8px 0 22px}
-.memory{background:#f8f8fb;padding:8px 8px 24px;transform:rotate(-2deg);box-shadow:0 5px 14px #17253b40;color:#405779;font:italic .8rem Georgia}
-.memory:nth-child(even){transform:rotate(2deg)}
-.memory img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
-.placeholder{aspect-ratio:1;background:#dce8f5;color:#607fa8;display:grid;place-items:center;font:1rem Georgia}
+.inner-title{font:2.5rem "Great Vibes",cursive;margin:0 0 14px}
+.content{font-family:Georgia,serif;font-size:1rem;line-height:1.8;max-width:340px;margin:0 auto 18px}
+
+/* Contador 6 meses juntos protagonista */
+.counter-hero-title{font-family:"Great Vibes",cursive;font-size:clamp(2.8rem,11vw,3.4rem);font-weight:400;line-height:1.15;margin:0 0 6px;color:#fff}
+.counter-hero-sub{font-family:Georgia,serif;font-size:1.02rem;color:#dce8f5;margin:0 0 22px}
+.counter-box{width:100%;background:#f8f8fb;color:#344f78;border-radius:20px;padding:22px 16px;margin:0 0 26px;box-shadow:0 10px 26px #1422384d}
+.counter-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat-card{background:#dce8f5;border-radius:15px;padding:18px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:108px}
+.stat-num{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.45rem,6vw,1.95rem);font-weight:700;line-height:1.15;color:#263c5c;word-break:break-word}
+.stat-label{font-size:.86rem;font-weight:600;text-transform:lowercase;color:#4a6891;margin-top:6px;letter-spacing:.02em}
+.counter-foot{font-family:Georgia,serif;font-style:italic;font-size:.86rem;color:#526f99;margin:16px 0 0}
+
 .letter{background:#f8f8fb;color:#344f78;padding:26px 22px;max-width:350px;text-align:left;line-height:1.8;font:1rem/1.8 Georgia;border:1px solid #dce8f5}
 .letter h3{text-align:center;font:2rem "Great Vibes",cursive;margin:0 0 12px}
 .letter p{margin:0 0 12px}
 .controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 .controls .btn{min-width:125px}
-@media(max-width:380px){.page{padding:18px 20px 22px}.polaroid{width:78%;margin-top:8px}.h1{font-size:2.35rem}.caption{font-size:.98rem}}
+@media(max-width:380px){.page{padding:18px 20px 22px}.polaroid{width:78%;margin-top:8px}.h1{font-size:2.35rem}.caption{font-size:.98rem}.stat-card{padding:16px 6px;min-height:96px}}
 </style>
 </head>
 <body>
@@ -56,14 +62,31 @@ body{font-family:Montserrat,Arial,sans-serif;color:var(--white);display:flex;jus
  </section>
 
  <section class="screen" id="memories">
-  <h2 class="inner-title">Nuestros recuerdos</h2>
-  <p class="content">Algunos momentitos que quiero guardar siempre con vos. ♡</p>
-  <div class="memory-grid">
-   <div class="memory"><div class="placeholder">Foto 1</div>Un momento nuestro</div>
-   <div class="memory"><div class="placeholder">Foto 2</div>De mis favoritos</div>
-   <div class="memory"><div class="placeholder">Foto 3</div>Una sonrisa más</div>
-   <div class="memory"><div class="placeholder">Foto 4</div>Y muchos más</div>
+  <h2 class="counter-hero-title">6 meses juntos</h2>
+  <p class="counter-hero-sub">equivale a...</p>
+
+  <div class="counter-box">
+   <div class="counter-grid">
+    <div class="stat-card">
+     <span class="stat-num" id="cnt-days">0</span>
+     <span class="stat-label">días</span>
+    </div>
+    <div class="stat-card">
+     <span class="stat-num" id="cnt-hours">0</span>
+     <span class="stat-label">horas</span>
+    </div>
+    <div class="stat-card">
+     <span class="stat-num" id="cnt-mins">0</span>
+     <span class="stat-label">min</span>
+    </div>
+    <div class="stat-card">
+     <span class="stat-num" id="cnt-secs">0</span>
+     <span class="stat-label">segundos</span>
+    </div>
+   </div>
+   <p class="counter-foot">desde el 17 de junio de 2026 ♡</p>
   </div>
+
   <div class="controls"><button class="btn" onclick="show('home')">Volver</button><button class="btn" onclick="show('letter')">Seguir ♡</button></div>
  </section>
 
@@ -95,7 +118,70 @@ body{font-family:Montserrat,Arial,sans-serif;color:var(--white);display:flex;jus
  </section>
 </div>
 <script>
-function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+const START_DATE = new Date(2026, 5, 17, 0, 0, 0);
+let counterInterval = null;
+let animFrame = null;
+
+function formatNum(n) {
+ return Math.max(0, Math.floor(n)).toLocaleString('es-AR');
+}
+
+function getTotals() {
+ const now = new Date();
+ const diffSec = Math.max(0, Math.floor((now - START_DATE) / 1000));
+ const totalSecs = diffSec;
+ const totalMins = Math.floor(diffSec / 60);
+ const totalHours = Math.floor(diffSec / 3600);
+ const totalDays = Math.floor(diffSec / 86400);
+ return { totalDays, totalHours, totalMins, totalSecs };
+}
+
+function renderCounter(vals) {
+ document.getElementById('cnt-days').textContent = formatNum(vals.totalDays);
+ document.getElementById('cnt-hours').textContent = formatNum(vals.totalHours);
+ document.getElementById('cnt-mins').textContent = formatNum(vals.totalMins);
+ document.getElementById('cnt-secs').textContent = formatNum(vals.totalSecs);
+}
+
+function startCounterAnimation() {
+ if (animFrame) cancelAnimationFrame(animFrame);
+ if (counterInterval) clearInterval(counterInterval);
+
+ const target = getTotals();
+ const duration = 900;
+ const startTime = performance.now();
+
+ function step(now) {
+  const progress = Math.min(1, (now - startTime) / duration);
+  const eased = 1 - Math.pow(1 - progress, 3);
+  renderCounter({
+   totalDays: target.totalDays * eased,
+   totalHours: target.totalHours * eased,
+   totalMins: target.totalMins * eased,
+   totalSecs: target.totalSecs * eased
+  });
+  if (progress < 1) {
+   animFrame = requestAnimationFrame(step);
+  } else {
+   renderCounter(getTotals());
+   counterInterval = setInterval(() => renderCounter(getTotals()), 1000);
+  }
+ }
+
+ animFrame = requestAnimationFrame(step);
+}
+
+function show(id) {
+ document.querySelectorAll('.screen').forEach(x => x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0, 0);
+ if (id === 'memories') {
+  startCounterAnimation();
+ } else {
+  if (animFrame) cancelAnimationFrame(animFrame);
+  if (counterInterval) clearInterval(counterInterval);
+ }
+}
 </script>
 </body>
 </html>
