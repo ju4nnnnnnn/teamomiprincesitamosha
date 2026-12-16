@@ -13,23 +13,24 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#101014}
 body{font-family:Montserrat,Arial,sans-serif;color:var(--white);display:flex;justify-content:center}
-.page{position:relative;width:min(100%,430px);min-height:100svh;background:var(--blue);overflow:hidden;text-align:center;padding:22px 25px 26px;display:flex;flex-direction:column;align-items:center}
-.heart{position:absolute;color:#8eadd1;opacity:.48;font-size:22px;user-select:none}
+.page{position:relative;width:min(100%,430px);min-height:100svh;background:var(--blue);overflow:hidden;text-align:center;padding:22px 25px 28px;display:flex;flex-direction:column;align-items:center}
+.heart{position:absolute;color:#8eadd1;opacity:.48;font-size:22px;user-select:none;pointer-events:none}
 .h1{font-family:"Great Vibes",cursive;font-size:clamp(2.35rem,9vw,2.8rem);font-weight:400;line-height:1.28;margin:0 0 4px;color:#fff}
 .polaroid{width:min(78%,300px);padding:10px 10px 34px;background:#f7f7f7;transform:rotate(7deg);margin:12px auto 16px;box-shadow:0 5px 13px #17253b35;position:relative}
 .polaroid img{width:100%;aspect-ratio:0.84;object-fit:cover;display:block}
 .polaroid:after{content:"";position:absolute;bottom:3px;right:9px;width:29px;height:29px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 35S3 24 3 13C3 3 16 1 20 11 24 1 37 3 37 13 37 24 20 35 20 35Z' fill='%2385a9d2'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.9}
 .caption{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.04rem;line-height:1.42;margin:1px 0 12px}
 .sub{font-family:Georgia,serif;font-size:.88rem;line-height:1.5;margin:0 0 14px;color:#f2f4f8}
-.btn{border:0;border-radius:11px;background:#7192bd;color:white;padding:10px 14px;font-size:.93rem;font-weight:500;box-shadow:0 3px 8px #1e355455;cursor:pointer}
+.btn{border:0;border-radius:11px;background:#7192bd;color:white;padding:10px 14px;font-size:.93rem;font-weight:500;box-shadow:0 3px 8px #1e355455;cursor:pointer;transition:transform .14s ease,background .2s ease}
 .btn:hover{background:#82a2ca}
-.screen{display:none;width:100%;min-height:calc(100svh - 48px);flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1}
+.btn:active{transform:scale(.96)}
+.screen{display:none;width:100%;min-height:calc(100svh - 50px);flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1}
 .screen.active{display:flex;animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.inner-title{font:2.5rem "Great Vibes",cursive;margin:0 0 14px}
+.inner-title{font:2.5rem "Great Vibes",cursive;margin:0 0 14px;line-height:1.15}
 .content{font-family:Georgia,serif;font-size:1rem;line-height:1.8;max-width:340px;margin:0 auto 18px}
 
-/* Contador 6 meses juntos protagonista */
+/* Contador 6 meses juntos */
 .counter-hero-title{font-family:"Great Vibes",cursive;font-size:clamp(2.8rem,11vw,3.4rem);font-weight:400;line-height:1.15;margin:0 0 6px;color:#fff}
 .counter-hero-sub{font-family:Georgia,serif;font-size:1.02rem;color:#dce8f5;margin:0 0 22px}
 .counter-box{width:100%;background:#f8f8fb;color:#344f78;border-radius:20px;padding:22px 16px;margin:0 0 26px;box-shadow:0 10px 26px #1422384d}
@@ -39,9 +40,157 @@ body{font-family:Montserrat,Arial,sans-serif;color:var(--white);display:flex;jus
 .stat-label{font-size:.86rem;font-weight:600;text-transform:lowercase;color:#4a6891;margin-top:6px;letter-spacing:.02em}
 .counter-foot{font-family:Georgia,serif;font-style:italic;font-size:.86rem;color:#526f99;margin:16px 0 0}
 
-.letter{background:#f8f8fb;color:#344f78;padding:26px 22px;max-width:350px;text-align:left;line-height:1.8;font:1rem/1.8 Georgia;border:1px solid #dce8f5}
-.letter h3{text-align:center;font:2rem "Great Vibes",cursive;margin:0 0 12px}
-.letter p{margin:0 0 12px}
+/* Sobre interactivo de la carta */
+.envelope-stage{width:100%;max-width:356px;margin:6px 0 18px;display:flex;flex-direction:column;align-items:center}
+.envelope-closed-wrap{width:100%;padding:10px 0 6px;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.envelope{position:relative;width:min(86%,296px);height:186px;background:linear-gradient(180deg,#eef4fb 0%,#dce8f5 100%);border-radius:12px;box-shadow:0 12px 26px #1422384d;overflow:visible;perspective:700px;transition:transform .22s ease}
+.envelope-closed-wrap:hover .envelope{transform:translateY(-4px) scale(1.01)}
+.envelope-pocket{position:absolute;inset:0;border-radius:12px;overflow:hidden;z-index:2;pointer-events:none}
+.envelope-pocket::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#c9dcf0 0%,#b4cde8 52%,transparent 52.5%)}
+.envelope-pocket::after{content:"";position:absolute;inset:0;background:linear-gradient(225deg,#c4daf0 0%,#adc8e4 52%,transparent 52.5%)}
+.envelope-bottom{position:absolute;left:0;right:0;bottom:0;height:108px;background:linear-gradient(180deg,#d8e6f4 0%,#b8d0e8 100%);clip-path:polygon(0 100%,50% 18%,100% 100%);z-index:3;pointer-events:none}
+.envelope-flap{position:absolute;top:0;left:0;right:0;height:104px;background:linear-gradient(180deg,#f5f8fc 0%,#cadcf0 100%);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transform:rotateX(0deg);transition:transform .6s cubic-bezier(.22,1,.36,1);z-index:4;pointer-events:none;filter:drop-shadow(0 3px 6px #17253b26)}
+.envelope-seal{position:absolute;left:50%;top:76px;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#344f78;color:#fff;display:grid;place-items:center;font-size:1.15rem;box-shadow:0 4px 12px #17253b42;z-index:5;transition:transform .35s ease,opacity .3s ease}
+.envelope-hint{margin:14px 0 0;font-family:Georgia,serif;font-style:italic;font-size:.9rem;color:#dce8f5}
+
+.letter-paper{display:none;width:100%;background:#f8f8fb;color:#344f78;padding:24px 20px;text-align:left;line-height:1.8;font:1rem/1.8 Georgia;border-radius:16px;border:1px solid #dce8f5;box-shadow:0 12px 28px #1422384d}
+.letter-paper.open{display:block;animation:paperSlide .55s cubic-bezier(.22,1,.36,1)}
+@keyframes paperSlide{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.letter-paper h3{text-align:center;font:2.1rem "Great Vibes",cursive;margin:0 0 12px;color:#263c5c}
+.letter-paper p{margin:0 0 12px}
+.letter-actions{display:flex;justify-content:center;margin-top:14px}
+.btn-ghost{border:1px solid #91afd2;border-radius:10px;background:#e8f0f9;color:#344f78;padding:7px 12px;font-size:.82rem;font-weight:600;cursor:pointer}
+.btn-ghost:hover{background:#dce8f5}
+
+/* Widget limpio estilo video */
+.video-widget{width:100%;max-width:368px;background:#fff;color:#23272f;border-radius:18px;padding:18px 18px 20px;margin:4px 0 18px;box-shadow:0 10px 26px #1422384d;position:relative;overflow:hidden;border:1px solid #eceef2}
+.scene-canvas{position:relative;height:194px;display:flex;align-items:center;justify-content:center;margin:2px 0 14px;background:#fff}
+.couple-art{width:300px;height:188px;overflow:visible}
+
+/* Animaciones expresivas de los personajes */
+.boy-wrap,.girl-wrap{transform-box:fill-box}
+.boy-wrap{transform-origin:90px 170px}
+.girl-wrap{transform-origin:213px 170px}
+
+.st-mimos .boy-wrap{animation:animMimosB 1.4s ease-in-out infinite}
+.st-mimos .girl-wrap{animation:animMimosG 1.4s ease-in-out infinite}
+@keyframes animMimosB{
+ 0%,100%{transform:translate(11px,0px) rotate(1deg)}
+ 50%{transform:translate(17px,-4px) rotate(4deg)}
+}
+@keyframes animMimosG{
+ 0%,100%{transform:translate(-11px,0px) rotate(-1deg)}
+ 50%{transform:translate(-17px,-4px) rotate(-4deg)}
+}
+
+.st-besarse .boy-wrap{animation:animKissB 1.35s ease-in-out infinite}
+.st-besarse .girl-wrap{animation:animKissG 1.35s ease-in-out infinite}
+@keyframes animKissB{
+ 0%,100%{transform:translate(9px,0px) rotate(1.5deg)}
+ 50%{transform:translate(23px,0px) rotate(6deg)}
+}
+@keyframes animKissG{
+ 0%,100%{transform:translate(-9px,0px) rotate(-1.5deg)}
+ 50%{transform:translate(-23px,0px) rotate(-6deg)}
+}
+
+.st-abrazarse .boy-wrap{animation:animHugB 1.7s ease-in-out infinite}
+.st-abrazarse .girl-wrap{animation:animHugG 1.7s ease-in-out infinite}
+@keyframes animHugB{
+ 0%,100%{transform:translate(18px,0px) rotate(2deg)}
+ 50%{transform:translate(22px,-2px) rotate(3.5deg)}
+}
+@keyframes animHugG{
+ 0%,100%{transform:translate(-18px,0px) rotate(-2deg)}
+ 50%{transform:translate(-22px,-2px) rotate(-3.5deg)}
+}
+
+.st-mano .boy-wrap{animation:animHandB 1.5s ease-in-out infinite}
+.st-mano .girl-wrap{animation:animHandG 1.5s ease-in-out infinite}
+@keyframes animHandB{
+ 0%,100%{transform:translate(6px,0px) rotate(0deg)}
+ 50%{transform:translate(8px,-3px) rotate(1.5deg)}
+}
+@keyframes animHandG{
+ 0%,100%{transform:translate(-6px,0px) rotate(0deg)}
+ 50%{transform:translate(-8px,-3px) rotate(-1.5deg)}
+}
+
+.st-sonrojarse .boy-wrap{animation:animBlushB 1.25s ease-in-out infinite}
+.st-sonrojarse .girl-wrap{animation:animBlushG 1.25s ease-in-out infinite}
+@keyframes animBlushB{
+ 0%,100%{transform:translate(2px,0px) rotate(-1.5deg)}
+ 50%{transform:translate(-4px,0px) rotate(-4.5deg)}
+}
+@keyframes animBlushG{
+ 0%,100%{transform:translate(-2px,0px) rotate(1.5deg)}
+ 50%{transform:translate(4px,0px) rotate(4.5deg)}
+}
+
+.st-reirse .boy-wrap{animation:animLaughB .44s ease-in-out infinite}
+.st-reirse .girl-wrap{animation:animLaughG .44s ease-in-out .11s infinite}
+@keyframes animLaughB{
+ 0%,100%{transform:translate(0px,0px) rotate(0deg)}
+ 50%{transform:translate(0px,-8px) rotate(2.5deg)}
+}
+@keyframes animLaughG{
+ 0%,100%{transform:translate(0px,0px) rotate(0deg)}
+ 50%{transform:translate(0px,-8px) rotate(-2.5deg)}
+}
+
+/* Brazos normales vs abrazándose */
+.boy-arm-normal,.girl-arm-normal{display:block}
+.boy-arm-hug,.girl-arm-hug{display:none}
+.st-abrazarse .boy-arm-normal,.st-abrazarse .girl-arm-normal{display:none}
+.st-abrazarse .boy-arm-hug,.st-abrazarse .girl-arm-hug{display:block}
+
+/* Manos tomadas */
+.hand-joined{display:none;transform-origin:150px 148px}
+.st-mano .hand-joined{display:block;animation:handRock 1.5s ease-in-out infinite}
+@keyframes handRock{0%,100%{transform:translateY(0px)}50%{transform:translateY(-3px)}}
+
+/* Marcas de besos en las caras */
+.kiss-marks-group{display:none}
+.st-besarse .kiss-marks-group{display:block;animation:kissMarkPulse 1.35s ease-in-out infinite}
+@keyframes kissMarkPulse{
+ 0%,35%{opacity:.35;transform:scale(.92)}
+ 60%,100%{opacity:1;transform:scale(1.06)}
+}
+
+/* Selector desplegable limpio estilo video */
+.picker-wrap{text-align:left;position:relative}
+.picker-label{display:block;font-size:.82rem;font-weight:500;color:#3f4552;margin-bottom:7px}
+.picker-btn{width:100%;background:#fff;border:1.5px solid #cfd5df;border-radius:10px;padding:11px 14px;font-family:Montserrat,Arial,sans-serif;font-size:.92rem;font-weight:500;color:#1f232b;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:border-color .18s ease}
+.picker-btn:hover,.picker-wrap.open .picker-btn{border-color:#7d8696}
+.picker-arrow{color:#4d5462;font-size:.85rem;transition:transform .2s ease}
+.picker-wrap.open .picker-arrow{transform:rotate(180deg)}
+
+.picker-menu{display:none;margin-top:6px;background:#fff;border:1px solid #d7dce5;border-radius:12px;box-shadow:0 8px 22px #0f172a18;overflow:hidden}
+.picker-wrap.open .picker-menu{display:block}
+.picker-item{width:100%;border:0;background:#fff;padding:10px 14px;font-family:Montserrat,Arial,sans-serif;font-size:.88rem;font-weight:500;color:#23272f;display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left;transition:background .14s ease}
+.picker-item:hover{background:#f3f5f8}
+.picker-item.selected{font-weight:600;background:#f7f9fc}
+.picker-check{width:16px;font-size:.85rem;color:#23272f;display:inline-block}
+
+
+/* Mini reproductor persistente durante toda la página */
+.music-bar{width:100%;max-width:368px;background:#263b5c;border:1px solid #6f91bc;border-radius:14px;padding:9px 12px;margin:0 0 12px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 16px #1220364d;position:relative;z-index:10;text-align:left}
+.music-toggle{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:0;background:#7192bd;color:#fff;font-size:.92rem;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px #14223855;transition:transform .12s ease,background .18s ease}
+.music-toggle:hover{background:#84a5cf}
+.music-toggle:active{transform:scale(.94)}
+.music-meta{flex:1;min-width:0}
+.music-title{font-size:.82rem;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-sub{font-size:.72rem;color:#c9dcf2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-vol{width:64px;accent-color:#91afd2;cursor:pointer}
+
+/* Corazones que salen desde cada personaje */
+.char-heart{position:absolute;pointer-events:none;z-index:16;animation:popFromChar var(--dur,1.25s) ease-out forwards}
+@keyframes popFromChar{
+ 0%{opacity:0;transform:translate(0,0) scale(.45) rotate(0deg)}
+ 20%{opacity:1}
+ 100%{opacity:0;transform:translate(var(--tx,0px),var(--ty,-85px)) scale(1.22) rotate(var(--rot,12deg))}
+}
+
 .controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 .controls .btn{min-width:125px}
 @media(max-width:380px){.page{padding:18px 20px 22px}.polaroid{width:78%;margin-top:8px}.h1{font-size:2.35rem}.caption{font-size:.98rem}.stat-card{padding:16px 6px;min-height:96px}}
@@ -49,10 +198,23 @@ body{font-family:Montserrat,Arial,sans-serif;color:var(--white);display:flex;jus
 </head>
 <body>
 <div class="page">
+
+ <div class="music-bar" id="musicBar">
+  <button type="button" class="music-toggle" id="musicToggle" onclick="toggleMusic()" aria-label="Reproducir o pausar música">▶</button>
+  <div class="music-meta">
+   <div class="music-title" id="musicTitle">Nuestra canción</div>
+   <div class="music-sub" id="musicStatus">Tocá ▶ para activar el audio</div>
+  </div>
+  <input type="range" class="music-vol" id="musicVol" min="0" max="1" step="0.05" value="0.7" aria-label="Volumen" oninput="setMusicVolume(this.value)">
+  <audio id="bgAudio" loop preload="metadata">
+   <source src="musica/cancion.mp3" type="audio/mpeg">
+  </audio>
+ </div>
  <span class="heart" style="top:20%;left:4%;transform:rotate(-18deg)">♥</span>
  <span class="heart" style="top:38%;right:4%;font-size:25px">♥</span>
  <span class="heart" style="bottom:20%;left:4%;font-size:15px">♥</span>
  <span class="heart" style="bottom:17%;right:8%;font-size:15px">♥</span>
+
  <section class="screen active" id="home">
   <h1 class="h1">Felices 6 meses,<br>amor de mi vida.</h1>
   <div class="polaroid"><img src="fotos/portada.jpg" alt="Foto de nosotros"></div>
@@ -92,15 +254,210 @@ body{font-family:Montserrat,Arial,sans-serif;color:var(--white);display:flex;jus
 
  <section class="screen" id="letter">
   <h2 class="inner-title">Unas palabras para vos</h2>
-  <div class="letter">
-   <h3>Mi princesa</h3>
-   <p>Felices seis meses, amor. ♡</p>
-   <p>Quería hacerte este rinconcito para guardar un poquito de nuestra historia y recordarte lo importante que sos para mí.</p>
-   <p>Gracias por cada risa, cada abrazo y cada momento que compartimos. Me encanta todo lo lindo que vamos construyendo juntos.</p>
-   <p>Ojalá nos queden muchísimos recuerdos más por crear.</p>
-   <p style="text-align:right">Te amo. ♥</p>
+
+  <div class="envelope-stage">
+   <div class="envelope-closed-wrap" id="envelopeClosed" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Abrir sobre">
+    <div class="envelope">
+     <div class="envelope-flap"></div>
+     <div class="envelope-pocket"></div>
+     <div class="envelope-bottom"></div>
+     <div class="envelope-seal">♥</div>
+    </div>
+    <p class="envelope-hint">Tocá el sobre para abrir la carta ♡</p>
+   </div>
+
+   <article class="letter-paper" id="letterPaper">
+    <h3>Mi princesa</h3>
+    <p>Felices seis meses, amor. ♡</p>
+    <p>Quería hacerte este rinconcito para guardar un poquito de nuestra historia y recordarte lo importante que sos para mí.</p>
+    <p>Gracias por cada risa, cada abrazo y cada momento que compartimos. Me encanta todo lo lindo que vamos construyendo juntos.</p>
+    <p>Ojalá nos queden muchísimos recuerdos más por crear.</p>
+    <p style="text-align:right">Te amo. ♥</p>
+    <div class="letter-actions">
+     <button class="btn-ghost" onclick="closeEnvelope()">Guardar en el sobre</button>
+    </div>
+   </article>
   </div>
-  <div class="controls"><button class="btn" onclick="show('memories')">Volver</button><button class="btn" onclick="show('music')">Nuestra música ♡</button></div>
+
+  <div class="controls"><button class="btn" onclick="show('memories')">Volver</button><button class="btn" onclick="show('blush')">Nosotros ♡</button></div>
+ </section>
+
+ <section class="screen" id="blush">
+  <h2 class="inner-title">Nosotros</h2>
+
+  <div class="video-widget" id="videoWidget">
+   <div class="scene-canvas" id="sceneCanvas">
+    <svg class="couple-art st-mimos" id="coupleArt" viewBox="0 0 300 188" aria-hidden="true">
+     <!-- ==================== ÉL (Izquierda - Mod Cut) ==================== -->
+     <g class="boy-wrap">
+      <!-- Cabello trasero mod cut -->
+      <path d="M50 76 C48 42, 128 42, 126 76 C128 92, 125 106, 120 111 L60 111 C55 106, 52 92, 50 76 Z" fill="#181a20" stroke="#181a20" stroke-width="2.5" stroke-linejoin="round"/>
+
+      <!-- Brazos en reposo -->
+      <g class="boy-arm-normal">
+       <path d="M52 125 L39 149 L49 154 L60 133 Z" fill="#181a20" stroke="#181a20" stroke-width="2" stroke-linejoin="round"/>
+       <circle cx="43" cy="153" r="4.8" fill="#f4d2bc" stroke="#181a20" stroke-width="2"/>
+       <path d="M128 125 L140 148 L130 153 L120 133 Z" fill="#181a20" stroke="#181a20" stroke-width="2" stroke-linejoin="round"/>
+       <circle cx="136" cy="152" r="4.8" fill="#f4d2bc" stroke="#181a20" stroke-width="2"/>
+      </g>
+
+      <!-- Brazo de abrazo -->
+      <g class="boy-arm-hug">
+       <path d="M124 128 Q168 136 196 128" fill="none" stroke="#181a20" stroke-width="10.5" stroke-linecap="round"/>
+       <path d="M124 128 Q168 136 196 128" fill="none" stroke="#f6d8c4" stroke-width="6.5" stroke-linecap="round"/>
+      </g>
+
+      <!-- Torso / campera negra -->
+      <path d="M52 124 C62 118, 118 118, 128 124 L132 170 L48 170 Z" fill="#181a20" stroke="#181a20" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M76 120 Q90 130 104 120" fill="none" stroke="#3b404c" stroke-width="2.8" stroke-linecap="round"/>
+
+      <!-- Cabeza -->
+      <path d="M60 68 C60 48, 120 48, 120 68 L119 92 C119 108, 105 116, 90 116 C75 116, 61 108, 61 92 Z" fill="#f6d8c4" stroke="#181a20" stroke-width="2.5"/>
+
+      <!-- Cejas expresivas -->
+      <path id="bBrowL" d="M68 72 Q76 69 83 72" fill="none" stroke="#181a20" stroke-width="2.2" stroke-linecap="round"/>
+      <path id="bBrowR" d="M97 72 Q104 69 112 72" fill="none" stroke="#181a20" stroke-width="2.2" stroke-linecap="round"/>
+
+      <!-- Rubor -->
+      <ellipse id="bBlushL" cx="71" cy="91" rx="7.5" ry="4.2" fill="#ff7494" opacity="0.32"/>
+      <ellipse id="bBlushR" cx="109" cy="91" rx="7.5" ry="4.2" fill="#ff7494" opacity="0.32"/>
+
+      <!-- Marcas de beso en su cara -->
+      <g class="kiss-marks-group" id="boyKissMarks">
+       <path d="M102 91 C102 88.5, 105.5 88, 106.5 90.5 C107.5 88, 111 88.5, 111 91 C111 93.8, 106.5 96, 106.5 96 C106.5 96, 102 93.8, 102 91 Z" fill="#e65c87"/>
+       <path d="M67 94 C67 92.2, 69.5 91.8, 70.2 93.5 C71 91.8, 73.5 92.2, 73.5 94 C73.5 95.9, 70.2 97.5, 70.2 97.5 C70.2 97.5, 67 95.9, 67 94 Z" fill="#f07ca0"/>
+      </g>
+
+      <!-- Ojos expresivos -->
+      <g id="bEyesOpen">
+       <circle cx="77" cy="81" r="3.8" fill="#181a20"/>
+       <circle cx="103" cy="81" r="3.8" fill="#181a20"/>
+       <circle cx="75.7" cy="79.7" r="1.35" fill="#fff"/>
+       <circle cx="101.7" cy="79.7" r="1.35" fill="#fff"/>
+      </g>
+      <g id="bEyesHappy" style="display:none">
+       <path d="M71.5 82.5 Q77 75.5 82.5 82.5" fill="none" stroke="#181a20" stroke-width="2.6" stroke-linecap="round"/>
+       <path d="M97.5 82.5 Q103 75.5 108.5 82.5" fill="none" stroke="#181a20" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+
+      <!-- Anteojos -->
+      <g fill="none" stroke="#181a20" stroke-width="1.8">
+       <rect x="66" y="75" width="21" height="13" rx="3.5"/>
+       <rect x="93" y="75" width="21" height="13" rx="3.5"/>
+       <line x1="87" y1="81" x2="93" y2="81"/>
+      </g>
+
+      <!-- Boca expresiva -->
+      <path id="bMouth" d="M81 99 Q90 107.5 99 99 Z" fill="#fff" stroke="#181a20" stroke-width="2.1" stroke-linejoin="round"/>
+
+      <!-- Flequillo mod cut -->
+      <path d="M52 76 C51 43, 129 43, 128 76 C123 70, 117 69, 111 74 C106 69, 100 69, 95 74 C92 71, 88 71, 85 74 C80 69, 74 69, 69 74 C63 69, 57 70, 52 76 Z" fill="#181a20" stroke="#181a20" stroke-width="2" stroke-linejoin="round"/>
+     </g>
+
+     <!-- ==================== ELLA (Derecha - Pelo negro largo y lacio) ==================== -->
+     <g class="girl-wrap">
+      <!-- Cabello largo y lacio negro -->
+      <path d="M178 72 C176 39, 248 39, 246 72 L250 168 C241 169, 235 164, 234 154 L192 154 C191 164, 185 169, 176 168 Z" fill="#181a20" stroke="#181a20" stroke-width="2.5" stroke-linejoin="round"/>
+
+      <!-- Brazos en reposo -->
+      <g class="girl-arm-normal">
+       <path d="M184 123 L172 147 L182 152 L191 132 Z" fill="#f6d8c4" stroke="#181a20" stroke-width="2" stroke-linejoin="round"/>
+       <path d="M242 123 L254 147 L244 152 L235 132 Z" fill="#f6d8c4" stroke="#181a20" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Brazo de abrazo -->
+      <g class="girl-arm-hug">
+       <path d="M184 134 Q152 142 124 134" fill="none" stroke="#181a20" stroke-width="10.5" stroke-linecap="round"/>
+       <path d="M184 134 Q152 142 124 134" fill="none" stroke="#f6d8c4" stroke-width="6.5" stroke-linecap="round"/>
+      </g>
+
+      <!-- Torso / blusa blanca con lunares negros -->
+      <path d="M184 122 C194 117, 232 117, 242 122 L246 170 L180 170 Z" fill="#ffffff" stroke="#181a20" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="196" cy="138" r="2.2" fill="#181a20"/>
+      <circle cx="212" cy="135" r="2.2" fill="#181a20"/>
+      <circle cx="228" cy="138" r="2.2" fill="#181a20"/>
+      <circle cx="203" cy="152" r="2.2" fill="#181a20"/>
+      <circle cx="220" cy="150" r="2.2" fill="#181a20"/>
+      <circle cx="234" cy="154" r="2.2" fill="#181a20"/>
+
+      <!-- Cabeza -->
+      <path d="M184 68 C184 48, 242 48, 242 68 L241 91 C241 107, 227 115, 213 115 C199 115, 185 107, 185 91 Z" fill="#f6d8c4" stroke="#181a20" stroke-width="2.5"/>
+
+      <!-- Cejas expresivas -->
+      <path id="gBrowL" d="M193 72 Q200 69 207 72" fill="none" stroke="#181a20" stroke-width="2.1" stroke-linecap="round"/>
+      <path id="gBrowR" d="M219 72 Q226 69 233 72" fill="none" stroke="#181a20" stroke-width="2.1" stroke-linecap="round"/>
+
+      <!-- Rubor -->
+      <ellipse id="gBlushL" cx="195" cy="91" rx="7.5" ry="4.2" fill="#ff7494" opacity="0.32"/>
+      <ellipse id="gBlushR" cx="231" cy="91" rx="7.5" ry="4.2" fill="#ff7494" opacity="0.32"/>
+
+      <!-- Marcas de beso en su cara -->
+      <g class="kiss-marks-group" id="girlKissMarks">
+       <path d="M192 91 C192 88.5, 195.5 88, 196.5 90.5 C197.5 88, 201 88.5, 201 91 C201 93.8, 196.5 96, 196.5 96 C196.5 96, 192 93.8, 192 91 Z" fill="#e65c87"/>
+       <path d="M227 94 C227 92.2, 229.5 91.8, 230.2 93.5 C231 91.8, 233.5 92.2, 233.5 94 C233.5 95.9, 230.2 97.5, 230.2 97.5 C230.2 97.5, 227 95.9, 227 94 Z" fill="#f07ca0"/>
+      </g>
+
+      <!-- Ojos expresivos -->
+      <g id="gEyesOpen">
+       <circle cx="200" cy="81" r="3.9" fill="#181a20"/>
+       <circle cx="226" cy="81" r="3.9" fill="#181a20"/>
+       <circle cx="198.7" cy="79.7" r="1.4" fill="#fff"/>
+       <circle cx="224.7" cy="79.7" r="1.4" fill="#fff"/>
+      </g>
+      <g id="gEyesHappy" style="display:none">
+       <path d="M194.5 82.5 Q200 75.5 205.5 82.5" fill="none" stroke="#181a20" stroke-width="2.6" stroke-linecap="round"/>
+       <path d="M220.5 82.5 Q226 75.5 231.5 82.5" fill="none" stroke="#181a20" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+
+      <!-- Boca expresiva -->
+      <path id="gMouth" d="M204 97.5 Q213 105.5 222 97.5" fill="none" stroke="#181a20" stroke-width="2.4" stroke-linecap="round"/>
+
+      <!-- Flequillo y mechones laterales lacios -->
+      <path d="M181 72 C181 44, 245 44, 245 72 C238 68, 231 68, 224 72 C218 68, 208 68, 202 72 C195 68, 188 68, 181 72 Z" fill="#181a20" stroke="#181a20" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M181 72 L180 158 L187 158 L188 75 Z" fill="#181a20"/>
+      <path d="M245 72 L246 158 L239 158 L238 75 Z" fill="#181a20"/>
+     </g>
+
+     <!-- Manos tomadas con forma anatómica suave -->
+     <g class="hand-joined" id="handJoined">
+      <path d="M134 148 C140 144, 146 145, 150 148 C154 145, 160 144, 166 148 C161 153, 155 154, 150 152 C145 154, 139 153, 134 148 Z" fill="#f6d8c4" stroke="#181a20" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M145 147 Q148 150 145 152 M155 147 Q152 150 155 152" fill="none" stroke="#181a20" stroke-width="1.4" stroke-linecap="round"/>
+     </g>
+    </svg>
+   </div>
+
+   <!-- Selector desplegable limpio estilo video -->
+   <div class="picker-wrap open" id="pickerWrap">
+    <span class="picker-label">Acción</span>
+    <button type="button" class="picker-btn" onclick="togglePicker()">
+     <span id="pickerSelectedText">Mimos</span>
+     <span class="picker-arrow">⌄</span>
+    </button>
+
+    <div class="picker-menu" id="pickerMenu">
+     <button type="button" class="picker-item selected" data-val="mimos" onclick="selectAction('mimos')">
+      <span class="picker-check">✓</span><span>Mimos</span>
+     </button>
+     <button type="button" class="picker-item" data-val="besarse" onclick="selectAction('besarse')">
+      <span class="picker-check"></span><span>Besarse</span>
+     </button>
+     <button type="button" class="picker-item" data-val="abrazarse" onclick="selectAction('abrazarse')">
+      <span class="picker-check"></span><span>Abrazarse</span>
+     </button>
+     <button type="button" class="picker-item" data-val="mano" onclick="selectAction('mano')">
+      <span class="picker-check"></span><span>Tomarse de la mano</span>
+     </button>
+     <button type="button" class="picker-item" data-val="sonrojarse" onclick="selectAction('sonrojarse')">
+      <span class="picker-check"></span><span>Sonrojarse</span>
+     </button>
+     <button type="button" class="picker-item" data-val="reirse" onclick="selectAction('reirse')">
+      <span class="picker-check"></span><span>Reírse</span>
+     </button>
+    </div>
+   </div>
+  </div>
+
+  <div class="controls"><button class="btn" onclick="show('letter')">Volver</button><button class="btn" onclick="show('music')">Nuestra música ♡</button></div>
  </section>
 
  <section class="screen" id="music">
@@ -108,7 +465,7 @@ body{font-family:Montserrat,Arial,sans-serif;color:var(--white);display:flex;jus
   <div style="font-size:4.4rem;margin:14px 0">♫</div>
   <p class="content">Canciones que me hacen acordar a vos y a nosotros. ♡</p>
   <a class="btn" id="playlist" href="#" target="_blank" rel="noopener" style="text-decoration:none">Escuchar nuestra playlist ♡</a>
-  <div class="controls"><button class="btn" onclick="show('letter')">Volver</button><button class="btn" onclick="show('end')">Un último mensajito</button></div>
+  <div class="controls"><button class="btn" onclick="show('blush')">Volver</button><button class="btn" onclick="show('end')">Un último mensajito</button></div>
  </section>
 
  <section class="screen" id="end">
@@ -171,6 +528,231 @@ function startCounterAnimation() {
  animFrame = requestAnimationFrame(step);
 }
 
+/* Sobre interactivo */
+function openEnvelope() {
+ document.getElementById('envelopeClosed').style.display = 'none';
+ const paper = document.getElementById('letterPaper');
+ paper.classList.add('open');
+}
+
+function closeEnvelope() {
+ const paper = document.getElementById('letterPaper');
+ paper.classList.remove('open');
+ document.getElementById('envelopeClosed').style.display = 'flex';
+}
+
+/* Escena expresiva con marcas de besos y corazones desde los personajes */
+const labels = {
+ mimos: 'Mimos',
+ besarse: 'Besarse',
+ abrazarse: 'Abrazarse',
+ mano: 'Tomarse de la mano',
+ sonrojarse: 'Sonrojarse',
+ reirse: 'Reírse'
+};
+
+let currentAction = 'mimos';
+let heartTimer = null;
+
+function togglePicker() {
+ document.getElementById('pickerWrap').classList.toggle('open');
+}
+
+function spawnHeartFromCharacter(side) {
+ const canvas = document.getElementById('sceneCanvas');
+ if (!canvas) return;
+
+ const h = document.createElement('span');
+ h.className = 'char-heart';
+ h.textContent = Math.random() > 0.25 ? '♥' : '♡';
+
+ const baseLeft = side === 'boy' ? 30 : 62;
+ const jitterX = (Math.random() - 0.5) * 14;
+ const startTop = 44 + Math.random() * 26;
+
+ h.style.left = (baseLeft + jitterX) + '%';
+ h.style.top = startTop + 'px';
+ h.style.fontSize = (0.95 + Math.random() * 0.65) + 'rem';
+ h.style.color = Math.random() > 0.35 ? '#eb668f' : '#f495b3';
+
+ const tx = side === 'boy'
+  ? (10 + Math.random() * 34).toFixed(0) + 'px'
+  : (-10 - Math.random() * 34).toFixed(0) + 'px';
+ const ty = (-58 - Math.random() * 44).toFixed(0) + 'px';
+ const rot = ((Math.random() - 0.5) * 32).toFixed(0) + 'deg';
+ const dur = (1.1 + Math.random() * 0.45).toFixed(2) + 's';
+
+ h.style.setProperty('--tx', tx);
+ h.style.setProperty('--ty', ty);
+ h.style.setProperty('--rot', rot);
+ h.style.setProperty('--dur', dur);
+
+ canvas.appendChild(h);
+ setTimeout(() => h.remove(), 1650);
+}
+
+function burstFromBothCharacters(pairs = 6) {
+ for (let i = 0; i < pairs; i++) {
+  setTimeout(() => {
+   spawnHeartFromCharacter('boy');
+   spawnHeartFromCharacter('girl');
+  }, i * 95);
+ }
+}
+
+function startHeartStream() {
+ if (heartTimer) clearInterval(heartTimer);
+ heartTimer = setInterval(() => {
+  if (document.getElementById('blush').classList.contains('active')) {
+   spawnHeartFromCharacter('boy');
+   spawnHeartFromCharacter('girl');
+  }
+ }, 420);
+}
+
+function stopHeartStream() {
+ if (heartTimer) {
+  clearInterval(heartTimer);
+  heartTimer = null;
+ }
+}
+
+function applyExpressions(action) {
+ const bOpen = document.getElementById('bEyesOpen');
+ const bHappy = document.getElementById('bEyesHappy');
+ const gOpen = document.getElementById('gEyesOpen');
+ const gHappy = document.getElementById('gEyesHappy');
+ const bMouth = document.getElementById('bMouth');
+ const gMouth = document.getElementById('gMouth');
+ const bBrowL = document.getElementById('bBrowL');
+ const bBrowR = document.getElementById('bBrowR');
+ const gBrowL = document.getElementById('gBrowL');
+ const gBrowR = document.getElementById('gBrowR');
+
+ const happyEyes = (action === 'mimos' || action === 'besarse' || action === 'reirse');
+ bOpen.style.display = happyEyes ? 'none' : 'block';
+ bHappy.style.display = happyEyes ? 'block' : 'none';
+ gOpen.style.display = happyEyes ? 'none' : 'block';
+ gHappy.style.display = happyEyes ? 'block' : 'none';
+
+ if (action === 'besarse') {
+  bMouth.setAttribute('d', 'M86 100 Q90 97 94 100 Q90 103 86 100');
+  bMouth.setAttribute('fill', '#e65c87');
+  gMouth.setAttribute('d', 'M209 100 Q213 97 217 100 Q213 103 209 100');
+  gMouth.setAttribute('fill', '#e65c87');
+  bBrowL.setAttribute('d', 'M68 70 Q76 67 83 71');
+  bBrowR.setAttribute('d', 'M97 71 Q104 67 112 70');
+  gBrowL.setAttribute('d', 'M193 70 Q200 67 207 71');
+  gBrowR.setAttribute('d', 'M219 71 Q226 67 233 70');
+ } else if (action === 'reirse') {
+  bMouth.setAttribute('d', 'M79 98 Q90 111 101 98 Z');
+  bMouth.setAttribute('fill', '#fff');
+  gMouth.setAttribute('d', 'M202 97 Q213 109 224 97 Z');
+  gMouth.setAttribute('fill', '#f07ca0');
+  bBrowL.setAttribute('d', 'M68 68 Q76 65 83 69');
+  bBrowR.setAttribute('d', 'M97 69 Q104 65 112 68');
+  gBrowL.setAttribute('d', 'M193 68 Q200 65 207 69');
+  gBrowR.setAttribute('d', 'M219 69 Q226 65 233 68');
+ } else if (action === 'sonrojarse') {
+  bMouth.setAttribute('d', 'M85 100 Q90 103.5 95 100');
+  bMouth.setAttribute('fill', 'none');
+  gMouth.setAttribute('d', 'M208 99.5 Q213 103 218 99.5');
+  gMouth.setAttribute('fill', 'none');
+  bBrowL.setAttribute('d', 'M68 73 Q76 69 83 71');
+  bBrowR.setAttribute('d', 'M97 71 Q104 69 112 73');
+  gBrowL.setAttribute('d', 'M193 73 Q200 69 207 71');
+  gBrowR.setAttribute('d', 'M219 71 Q226 69 233 73');
+ } else {
+  bMouth.setAttribute('d', 'M81 99 Q90 107.5 99 99 Z');
+  bMouth.setAttribute('fill', '#fff');
+  gMouth.setAttribute('d', 'M204 97.5 Q213 105.5 222 97.5');
+  gMouth.setAttribute('fill', 'none');
+  bBrowL.setAttribute('d', 'M68 72 Q76 69 83 72');
+  bBrowR.setAttribute('d', 'M97 72 Q104 69 112 72');
+  gBrowL.setAttribute('d', 'M193 72 Q200 69 207 72');
+  gBrowR.setAttribute('d', 'M219 72 Q226 69 233 72');
+ }
+}
+
+function selectAction(action) {
+ currentAction = action;
+ document.getElementById('pickerSelectedText').textContent = labels[action] || 'Mimos';
+
+ document.querySelectorAll('.picker-item').forEach(item => {
+  const isSel = item.dataset.val === action;
+  item.classList.toggle('selected', isSel);
+  const chk = item.querySelector('.picker-check');
+  if (chk) chk.textContent = isSel ? '✓' : '';
+ });
+
+ const svg = document.getElementById('coupleArt');
+ svg.classList.remove('st-mimos', 'st-besarse', 'st-abrazarse', 'st-mano', 'st-sonrojarse', 'st-reirse');
+ void svg.offsetWidth;
+ svg.classList.add('st-' + action);
+
+ applyExpressions(action);
+
+ const blushOp = action === 'sonrojarse' ? '0.9' : (action === 'besarse' ? '0.72' : '0.35');
+ ['bBlushL', 'bBlushR', 'gBlushL', 'gBlushR'].forEach(id => {
+  document.getElementById(id).setAttribute('opacity', blushOp);
+ });
+
+ burstFromBothCharacters(6);
+ startHeartStream();
+}
+
+
+const bgAudio = document.getElementById('bgAudio');
+const musicToggle = document.getElementById('musicToggle');
+const musicStatus = document.getElementById('musicStatus');
+let userPausedMusic = false;
+
+function syncMusicUI() {
+ if (!bgAudio) return;
+ if (!bgAudio.paused) {
+  musicToggle.textContent = '❚❚';
+  musicStatus.textContent = 'Sonando en bucle';
+ } else {
+  musicToggle.textContent = '▶';
+  musicStatus.textContent = bgAudio.error ? 'Poné tu archivo en musica/cancion.mp3' : 'Pausado';
+ }
+}
+
+function toggleMusic() {
+ if (!bgAudio) return;
+ if (bgAudio.paused) {
+  userPausedMusic = false;
+  bgAudio.play().then(syncMusicUI).catch(() => {
+   musicStatus.textContent = 'Agregá musica/cancion.mp3 o activá el audio';
+  });
+ } else {
+  userPausedMusic = true;
+  bgAudio.pause();
+  syncMusicUI();
+ }
+}
+
+function setMusicVolume(val) {
+ if (bgAudio) {
+  bgAudio.volume = parseFloat(val);
+ }
+}
+
+if (bgAudio) {
+ bgAudio.volume = 0.7;
+ bgAudio.addEventListener('play', syncMusicUI);
+ bgAudio.addEventListener('pause', syncMusicUI);
+ bgAudio.addEventListener('error', syncMusicUI);
+}
+
+// Intento suave de autoplay al primer toque en cualquier parte si el usuario no pausó manualmente
+document.addEventListener('pointerdown', function onFirstInteract() {
+ if (bgAudio && bgAudio.paused && !userPausedMusic) {
+  bgAudio.play().then(syncMusicUI).catch(() => {});
+ }
+ document.removeEventListener('pointerdown', onFirstInteract);
+}, { once: true });
+
 function show(id) {
  document.querySelectorAll('.screen').forEach(x => x.classList.remove('active'));
  document.getElementById(id).classList.add('active');
@@ -180,6 +762,11 @@ function show(id) {
  } else {
   if (animFrame) cancelAnimationFrame(animFrame);
   if (counterInterval) clearInterval(counterInterval);
+ }
+ if (id === 'blush') {
+  startHeartStream();
+ } else {
+  stopHeartStream();
  }
 }
 </script>
