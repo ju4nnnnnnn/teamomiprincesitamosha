@@ -13,7 +13,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#101014}
 body{font-family:Montserrat,Arial,sans-serif;color:var(--white);display:flex;justify-content:center}
-.page{position:relative;width:min(100%,430px);min-height:100svh;background:var(--blue);overflow:hidden;text-align:center;padding:22px 25px 28px;display:flex;flex-direction:column;align-items:center}
+.page{position:relative;width:min(100%,430px);min-height:100svh;background:var(--blue);overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;text-align:center;padding:16px 18px 24px;display:flex;flex-direction:column;align-items:center}
 .heart{position:absolute;color:#8eadd1;opacity:.48;font-size:22px;user-select:none;pointer-events:none}
 .h1{font-family:"Great Vibes",cursive;font-size:clamp(2.35rem,9vw,2.8rem);font-weight:400;line-height:1.28;margin:0 0 4px;color:#fff}
 .polaroid{width:min(78%,300px);padding:10px 10px 34px;background:#f7f7f7;transform:rotate(7deg);margin:12px auto 16px;box-shadow:0 5px 13px #17253b35;position:relative}
@@ -24,7 +24,7 @@ body{font-family:Montserrat,Arial,sans-serif;color:var(--white);display:flex;jus
 .btn{border:0;border-radius:11px;background:#7192bd;color:white;padding:10px 14px;font-size:.93rem;font-weight:500;box-shadow:0 3px 8px #1e355455;cursor:pointer;transition:transform .14s ease,background .2s ease}
 .btn:hover{background:#82a2ca}
 .btn:active{transform:scale(.96)}
-.screen{display:none;width:100%;min-height:calc(100svh - 50px);flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1}
+.screen{display:none;width:100%;min-height:calc(100svh - 82px);flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1}
 .screen.active{display:flex;animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 .inner-title{font:2.5rem "Great Vibes",cursive;margin:0 0 14px;line-height:1.15}
@@ -39,6 +39,17 @@ body{font-family:Montserrat,Arial,sans-serif;color:var(--white);display:flex;jus
 .stat-num{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.45rem,6vw,1.95rem);font-weight:700;line-height:1.15;color:#263c5c;word-break:break-word}
 .stat-label{font-size:.86rem;font-weight:600;text-transform:lowercase;color:#4a6891;margin-top:6px;letter-spacing:.02em}
 .counter-foot{font-family:Georgia,serif;font-style:italic;font-size:.86rem;color:#526f99;margin:16px 0 0}
+
+
+/* Galería de fotos estilo polaroid optimizada para pantalla de celular */
+.polaroid-gallery{width:100%;max-width:348px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 12px;padding:2px}
+.mini-polaroid{background:#f7f7f7;color:#263c5c;padding:6px 6px 18px;box-shadow:0 5px 14px #14223845;border-radius:3px;position:relative;transition:transform .18s ease}
+.mini-polaroid:nth-child(odd){transform:rotate(-2deg)}
+.mini-polaroid:nth-child(even){transform:rotate(2deg)}
+.mini-polaroid:active{transform:rotate(0deg) scale(1.02);z-index:2}
+.mini-polaroid img{width:100%;aspect-ratio:1/1;max-height:132px;object-fit:cover;display:block;background:#dce8f5}
+.mini-polaroid-cap{font-family:"Playfair Display",Georgia,serif;font-size:.72rem;font-weight:700;line-height:1.2;margin-top:5px;text-align:center;color:#263c5c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-polaroid:after{content:"♥";position:absolute;bottom:3px;right:6px;font-size:.66rem;color:#85a9d2}
 
 /* Sobre interactivo de la carta */
 .envelope-stage{width:100%;max-width:356px;margin:6px 0 18px;display:flex;flex-direction:column;align-items:center}
@@ -173,15 +184,56 @@ body{font-family:Montserrat,Arial,sans-serif;color:var(--white);display:flex;jus
 .picker-check{width:16px;font-size:.85rem;color:#23272f;display:inline-block}
 
 
-/* Mini reproductor persistente durante toda la página */
-.music-bar{width:100%;max-width:368px;background:#263b5c;border:1px solid #6f91bc;border-radius:14px;padding:9px 12px;margin:0 0 12px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 16px #1220364d;position:relative;z-index:10;text-align:left}
-.music-toggle{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:0;background:#7192bd;color:#fff;font-size:.92rem;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px #14223855;transition:transform .12s ease,background .18s ease}
+/* Mini reproductor compacto para celular */
+.music-bar{width:100%;max-width:368px;background:#263b5c;border:1px solid #6f91bc;border-radius:12px;padding:7px 10px;margin:0 0 8px;display:flex;align-items:center;gap:8px;box-shadow:0 5px 14px #1220364d;position:relative;z-index:10;text-align:left}
+.music-toggle{width:30px;height:30px;flex:0 0 30px;border-radius:50%;border:0;background:#7192bd;color:#fff;font-size:.84rem;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px #14223855;touch-action:manipulation;transition:transform .12s ease,background .18s ease}
 .music-toggle:hover{background:#84a5cf}
 .music-toggle:active{transform:scale(.94)}
 .music-meta{flex:1;min-width:0}
-.music-title{font-size:.82rem;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.music-sub{font-size:.72rem;color:#c9dcf2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.music-vol{width:64px;accent-color:#91afd2;cursor:pointer}
+.music-title{font-size:.78rem;font-weight:600;color:#fff;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-sub{font-size:.68rem;color:#c9dcf2;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-vol{width:56px;height:24px;touch-action:manipulation;accent-color:#91afd2;cursor:pointer}
+
+
+/* Efecto mantener presionada una foto: cascada continua de corazones por toda la pantalla */
+.polaroid, .mini-polaroid {
+ -webkit-touch-callout: none;
+ -webkit-user-select: none;
+ user-select: none;
+ touch-action: manipulation;
+}
+.polaroid.holding, .mini-polaroid.holding {
+ transform: scale(1.05) rotate(0deg) !important;
+ box-shadow: 0 10px 24px #ff749477, 0 0 0 2px #ff85a2cc;
+ transition: transform .18s ease, box-shadow .18s ease;
+ z-index: 8;
+}
+.heart-cascade-drop {
+ position: fixed;
+ pointer-events: none;
+ z-index: 999;
+ left: 0;
+ top: 0;
+ line-height: 1;
+ will-change: transform, opacity;
+ animation: heartCascadeFall var(--dur, 1.45s) cubic-bezier(.2,.62,.35,1) forwards;
+}
+@keyframes heartCascadeFall {
+ 0% {
+  opacity: 0;
+  transform: translate(var(--x0, 0px), var(--y0, -68px)) scale(.68) rotate(var(--r0, -12deg));
+ }
+ 12% {
+  opacity: .96;
+ }
+ 84% {
+  opacity: .92;
+ }
+ 100% {
+  opacity: 0;
+  transform: translate(calc(var(--x0, 0px) + var(--drift, 0px)), calc(100svh + 90px)) scale(var(--sc, 1.25)) rotate(var(--r1, 22deg));
+ }
+}
 
 /* Corazones que salen desde cada personaje */
 .char-heart{position:absolute;pointer-events:none;z-index:16;animation:popFromChar var(--dur,1.25s) ease-out forwards}
@@ -193,7 +245,7 @@ body{font-family:Montserrat,Arial,sans-serif;color:var(--white);display:flex;jus
 
 .controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 .controls .btn{min-width:125px}
-@media(max-width:380px){.page{padding:18px 20px 22px}.polaroid{width:78%;margin-top:8px}.h1{font-size:2.35rem}.caption{font-size:.98rem}.stat-card{padding:16px 6px;min-height:96px}}
+@media(max-width:390px){.page{padding:14px 16px 20px}.screen{min-height:calc(100svh - 76px)}.polaroid{width:74%;margin:8px auto 12px}.h1{font-size:2.25rem}.inner-title{font-size:2.15rem;margin-bottom:8px}.caption{font-size:.96rem}.stat-card{padding:14px 6px;min-height:92px}.polaroid-gallery{gap:8px;margin-bottom:10px}.mini-polaroid img{max-height:116px}.btn{min-height:42px;touch-action:manipulation}}
 </style>
 </head>
 <body>
@@ -253,37 +305,33 @@ body{font-family:Montserrat,Arial,sans-serif;color:var(--white);display:flex;jus
  </section>
 
  <section class="screen" id="letter">
-  <h2 class="inner-title">Unas palabras para vos</h2>
+  <h2 class="inner-title">Nuestros momentos</h2>
+  <p class="sub">Nuestras fotitos juntos jejeje ♡</p>
 
-  <div class="envelope-stage">
-   <div class="envelope-closed-wrap" id="envelopeClosed" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Abrir sobre">
-    <div class="envelope">
-     <div class="envelope-flap"></div>
-     <div class="envelope-pocket"></div>
-     <div class="envelope-bottom"></div>
-     <div class="envelope-seal">♥</div>
-    </div>
-    <p class="envelope-hint">Tocá el sobre para abrir la carta ♡</p>
+  <div class="polaroid-gallery">
+   <div class="mini-polaroid">
+    <img src="fotos/foto1.jpg" alt="">
+    <div class="mini-polaroid-cap">Juntitos ♡</div>
    </div>
-
-   <article class="letter-paper" id="letterPaper">
-    <h3>Mi princesa</h3>
-    <p>Felices seis meses, amor. ♡</p>
-    <p>Quería hacerte este rinconcito para guardar un poquito de nuestra historia y recordarte lo importante que sos para mí.</p>
-    <p>Gracias por cada risa, cada abrazo y cada momento que compartimos. Me encanta todo lo lindo que vamos construyendo juntos.</p>
-    <p>Ojalá nos queden muchísimos recuerdos más por crear.</p>
-    <p style="text-align:right">Te amo. ♥</p>
-    <div class="letter-actions">
-     <button class="btn-ghost" onclick="closeEnvelope()">Guardar en el sobre</button>
-    </div>
-   </article>
+   <div class="mini-polaroid">
+    <img src="fotos/foto2.jpg" alt="">
+    <div class="mini-polaroid-cap">Mi lugar favorito</div>
+   </div>
+   <div class="mini-polaroid">
+    <img src="fotos/foto3.jpg" alt="">
+    <div class="mini-polaroid-cap">Te elijo siempre</div>
+   </div>
+   <div class="mini-polaroid">
+    <img src="fotos/foto4.jpg" alt="">
+    <div class="mini-polaroid-cap">6 meses ♥</div>
+   </div>
   </div>
 
   <div class="controls"><button class="btn" onclick="show('memories')">Volver</button><button class="btn" onclick="show('blush')">Nosotros ♡</button></div>
  </section>
 
  <section class="screen" id="blush">
-  <h2 class="inner-title">Nosotros</h2>
+  <h2 class="inner-title">Nosotros miamor jeje</h2>
 
   <div class="video-widget" id="videoWidget">
    <div class="scene-canvas" id="sceneCanvas">
@@ -752,6 +800,128 @@ document.addEventListener('pointerdown', function onFirstInteract() {
  }
  document.removeEventListener('pointerdown', onFirstInteract);
 }, { once: true });
+
+
+/* Mantener presionada una foto: cascada grande por toda la pantalla durante un lapso corto */
+const CASCADE_DURATION_MS = 1600;
+let cascadeSpawnTimer = null;
+let cascadeStopTimer = null;
+let activeHoldCard = null;
+
+function spawnCascadeHeart() {
+ const palette = ['#ff6b8b', '#ff8fab', '#ffc2d1', '#dce8f5', '#fff0f3', '#e65c87'];
+ const el = document.createElement('span');
+ el.className = 'heart-cascade-drop';
+ el.textContent = Math.random() > 0.22 ? '♥' : '♡';
+
+ const vw = Math.max(window.innerWidth || 360, 280);
+ const vh = Math.max(window.innerHeight || 640, 400);
+ const x0 = (Math.random() * (vw + 60)) - 30;
+ const y0 = -40 - Math.random() * (vh * 0.45);
+ const drift = (Math.random() - 0.5) * 90;
+ const r0 = ((Math.random() - 0.5) * 34).toFixed(0) + 'deg';
+ const r1 = ((Math.random() - 0.5) * 80).toFixed(0) + 'deg';
+ const sc = (0.9 + Math.random() * 0.65).toFixed(2);
+ const dur = (1.15 + Math.random() * 0.65).toFixed(2) + 's';
+ const size = (30 + Math.random() * 28).toFixed(0) + 'px';
+
+ el.style.setProperty('--x0', x0.toFixed(0) + 'px');
+ el.style.setProperty('--y0', y0.toFixed(0) + 'px');
+ el.style.setProperty('--drift', drift.toFixed(0) + 'px');
+ el.style.setProperty('--r0', r0);
+ el.style.setProperty('--r1', r1);
+ el.style.setProperty('--sc', sc);
+ el.style.setProperty('--dur', dur);
+ el.style.fontSize = size;
+ el.style.color = palette[Math.floor(Math.random() * palette.length)];
+
+ document.body.appendChild(el);
+ setTimeout(() => el.remove(), 2000);
+}
+
+function stopCascadeSpawning() {
+ if (cascadeSpawnTimer) {
+  clearInterval(cascadeSpawnTimer);
+  cascadeSpawnTimer = null;
+ }
+ if (cascadeStopTimer) {
+  clearTimeout(cascadeStopTimer);
+  cascadeStopTimer = null;
+ }
+}
+
+function triggerShortHeartCascade() {
+ stopCascadeSpawning();
+ for (let i = 0; i < 10; i++) {
+  spawnCascadeHeart();
+ }
+ cascadeSpawnTimer = setInterval(() => {
+  spawnCascadeHeart();
+  spawnCascadeHeart();
+  if (Math.random() > 0.35) spawnCascadeHeart();
+ }, 85);
+
+ cascadeStopTimer = setTimeout(() => {
+  stopCascadeSpawning();
+ }, CASCADE_DURATION_MS);
+}
+
+function clearCardVisualHold() {
+ if (activeHoldCard) {
+  activeHoldCard.classList.remove('holding');
+  activeHoldCard = null;
+ }
+}
+
+function attachLongPressCascade() {
+ const cards = document.querySelectorAll('.polaroid, .mini-polaroid');
+ cards.forEach(card => {
+  let holding = false;
+  let triggered = false;
+  let startX = 0;
+  let startY = 0;
+
+  const endVisualTouch = () => {
+   holding = false;
+   if (activeHoldCard === card) {
+    card.classList.remove('holding');
+    activeHoldCard = null;
+   }
+  };
+
+  card.addEventListener('pointerdown', (e) => {
+   if (e.button !== undefined && e.button !== 0) return;
+   holding = true;
+   triggered = false;
+   startX = e.clientX;
+   startY = e.clientY;
+   clearCardVisualHold();
+   activeHoldCard = card;
+   card.classList.add('holding');
+   triggered = true;
+   triggerShortHeartCascade();
+  });
+
+  card.addEventListener('pointermove', (e) => {
+   if (!holding) return;
+   if (Math.hypot(e.clientX - startX, e.clientY - startY) > 16) {
+    endVisualTouch();
+   }
+  });
+
+  card.addEventListener('pointerup', endVisualTouch);
+  card.addEventListener('pointercancel', endVisualTouch);
+  card.addEventListener('pointerleave', endVisualTouch);
+  card.addEventListener('contextmenu', (e) => e.preventDefault());
+ });
+}
+
+window.addEventListener('blur', clearCardVisualHold);
+document.addEventListener('visibilitychange', () => {
+ if (document.hidden) clearCardVisualHold();
+});
+
+attachLongPressCascade();
 
 function show(id) {
  document.querySelectorAll('.screen').forEach(x => x.classList.remove('active'));
