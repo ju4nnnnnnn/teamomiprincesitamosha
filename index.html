@@ -997,7 +997,7 @@ h1,h2,.caption{text-wrap:balance}
 /* zoom al centro */
 .sp-zoom{position:fixed;inset:0;z-index:2100;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(12,22,44,.78);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
 .sp-zoom.show{opacity:1;visibility:visible;transition:opacity .35s ease}
-.sp-zoom.show.closing{opacity:0;transition:opacity .45s ease}
+.sp-zoom.show.closing{opacity:0;transition:opacity .45s ease;pointer-events:none}
 .sp-zoom-wrap{position:relative;width:min(88vw,380px);will-change:transform}
 .sp-card.sp-big{width:100%;min-height:0;max-height:calc(100svh - 56px);overflow-y:auto;padding:22px 20px 24px;gap:14px;border-radius:24px;cursor:pointer;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 0 34px rgba(220,232,245,.4),0 26px 60px rgba(0,0,0,.55)}
 .sp-big .sp-mini{width:min(56%,190px);height:auto;aspect-ratio:1/1;margin:0 auto;font-size:2.6rem;border-radius:12px;box-shadow:0 12px 26px rgba(0,0,0,.4)}
@@ -3359,7 +3359,8 @@ Tu cuerpo es el que me atrapa`, cover: 'fotos/portada-cancion6.jpg', accent: '' 
  }
 
  /* ---- zoom al centro (animación FLIP desde la tarjeta tocada) ---- */
- const zm = { el: null, wrap: null, src: null, idx: -1, busy: false };
+ const zm = { el: null, wrap: null, src: null, idx: -1, anim: null, finish: null };
+ function zmHideSrc(c, on){ if (!c) return; c.style.transition = on ? 'none' : ''; c.style.opacity = on ? '0' : ''; }   // opacity (no visibility): la tarjeta sigue siendo tocable
  function zmBuild(){
   zm.el = document.createElement('div'); zm.el.className = 'sp-zoom'; zm.el.setAttribute('role', 'dialog'); zm.el.setAttribute('aria-modal', 'true'); zm.el.setAttribute('aria-label', 'Canción en grande');
   zm.el.innerHTML = '<div class="sp-zoom-wrap"></div>'; document.body.appendChild(zm.el); zm.wrap = zm.el.firstChild;
@@ -3375,6 +3376,8 @@ Tu cuerpo es el que me atrapa`, cover: 'fotos/portada-cancion6.jpg', accent: '' 
  function zmOpen(i, srcCard){
   if (!zm.el) zmBuild();
   if (zm.idx !== -1) return;
+  if (zm.finish) { const f = zm.finish; f(); }            // si todavía se estaba cerrando el zoom anterior, se termina ya (evita que borre el nuevo)
+  document.querySelectorAll('#spGrid .sp-card').forEach(c => zmHideSrc(c, false));
   zm.idx = i; zm.src = srcCard; zm.wrap.innerHTML = '';
   const big = sgBuildCard(i, true);
   big.addEventListener('click', () => sgToggle(i));
@@ -3384,20 +3387,28 @@ Tu cuerpo es el que me atrapa`, cover: 'fotos/portada-cancion6.jpg', accent: '' 
   vw.innerHTML = '<span class="sp-vol-ic" aria-hidden="true">♪</span><input type="range" min="0" max="100" step="1" aria-label="Volumen de las canciones"><span class="sp-vol-pct"></span>';
   sgBindVol(vw);
   zm.wrap.appendChild(big); zm.wrap.appendChild(x); zm.wrap.appendChild(vw); sgSetVol(sg.vol, false);
-  zm.el.classList.add('show'); document.body.classList.add('sp-zoomed');
+  zm.el.classList.remove('closing'); zm.el.classList.add('show'); document.body.classList.add('sp-zoomed');
   const to = zm.wrap.getBoundingClientRect(), from = srcCard.getBoundingClientRect();
-  if (!reduce() && zm.wrap.animate) { srcCard.style.visibility = 'hidden'; zmFlip(from, to, true); }
+  if (!reduce() && zm.wrap.animate) { zmHideSrc(srcCard, true); zmFlip(from, to, true); }
   sgUI(); try { big.focus({ preventScroll: true }); } catch (_) {}
  }
  function zmClose(instant){
   if (zm.idx === -1 || !zm.el) return;
   const src = zm.src, el = zm.el; zm.idx = -1;
-  const done = () => { el.classList.remove('show'); document.body.classList.remove('sp-zoomed'); if (src) src.style.visibility = ''; zm.wrap.getAnimations && zm.wrap.getAnimations().forEach(an => an.cancel()); zm.wrap.innerHTML = ''; if (src && !instant && src.focus) { try { src.focus({ preventScroll: true }); } catch (_) {} } };
+  const done = () => {
+   if (zm.anim) { zm.anim.onfinish = null; zm.anim = null; }
+   zm.finish = null;
+   el.classList.remove('show', 'closing'); document.body.classList.remove('sp-zoomed');
+   zmHideSrc(src, false);
+   if (zm.wrap.getAnimations) zm.wrap.getAnimations().forEach(an => an.cancel());
+   zm.wrap.innerHTML = '';
+   if (src && !instant && src.focus) { try { src.focus({ preventScroll: true }); } catch (_) {} }
+  };
   if (instant || reduce() || !zm.wrap.animate || !src) { done(); return; }
   const to = src.getBoundingClientRect(), from = zm.wrap.getBoundingClientRect();
-  el.classList.add('closing');
-  const an = zmFlip(to, from, false);
-  an.onfinish = () => { el.classList.remove('closing'); done(); };
+  el.classList.add('closing'); zm.finish = done;
+  const an = zmFlip(to, from, false); zm.anim = an;
+  an.onfinish = () => { if (zm.anim === an) done(); };
  }
 
  /* volumen de las canciones (se recuerda en el celular; por defecto 40 %) */
